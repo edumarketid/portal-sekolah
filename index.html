@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>disekolah — Platform Digitalisasi Sekolah Terpadu | sekolah.edumarket.id</title>
+  <title>disekolah — Portal Digitalisasi Sekolah | sekolah.edumarket.id</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- HEADER / NAVIGASI -->
+  <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#beranda" class="brand">
@@ -22,56 +22,160 @@
 
       <nav class="nav-links" id="navLinks">
         <a href="#beranda">Beranda</a>
-        <a href="#modul">Layanan Modul</a>
+        <a href="#modul">Aplikasi</a>
         <a href="#jenjang">Jenjang</a>
-        <a href="#alur">Alur Kerja</a>
-        <a href="#biaya">Skema Biaya</a>
-        <a href="#daftar" class="btn btn-primary btn-sm">Daftarkan Sekolah</a>
+        <a href="#portal-akses" class="btn btn-outline btn-sm" id="navLoginBtn">Masuk Sekolah</a>
+        <a href="#portal-akses" class="btn btn-primary btn-sm" id="navDaftarBtn">Daftar Gratis</a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- DASHBOARD SEKOLAH AKTIF (MUNCUL OTOMATIS SAAT SUDAH LOGIN) -->
+  <section id="dashboardSection" class="dashboard-wrap hidden">
+    <div class="container">
+      <div class="dashboard-banner">
+        <div>
+          <span class="pill-active">● Akun Sekolah Aktif — Semua Fitur Terbuka</span>
+          <h2 id="dashNamaSekolah">Nama Sekolah</h2>
+          <p id="dashMetaSekolah" class="dash-meta">NPSN: - • Jenjang: -</p>
+        </div>
+        <div class="dash-actions">
+          <button type="button" id="btnLogout" class="btn btn-outline btn-sm">Keluar Akun</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <article class="card featured">
+          <div class="badge-main">✓ Siap Digunakan</div>
+          <h3>Absensi Murid QR Code</h3>
+          <p>Kelola data kelas, data siswa, cetak kartu QR, dan scan kehadiran harian siswa.</p>
+          <a id="linkAbsensi" href="https://absensi.edumarket.id" class="btn btn-primary btn-full">
+            Buka Absensi QR →
+          </a>
+        </article>
+
+        <article class="card featured">
+          <div class="badge-main">✓ Siap Digunakan</div>
+          <h3>CBT (Ujian Komputer)</h3>
+          <p>Buat bank soal, jadwal ujian, token ruang, dan pantau hasil ujian secara real-time.</p>
+          <a id="linkCbt" href="https://cbt.edumarket.id" class="btn btn-primary btn-full">
+            Buka Aplikasi CBT →
+          </a>
+        </article>
+
+        <article class="card featured">
+          <div class="badge-main">✓ Siap Digunakan</div>
+          <h3>e-Nilai</h3>
+          <p>Input nilai formatif/sumatif, rekap nilai akhir semester, dan pelaporan hasil belajar.</p>
+          <a id="linkNilai" href="https://nilai.edumarket.id" class="btn btn-primary btn-full">
+            Buka e-Nilai →
+          </a>
+        </article>
+
+        <article class="card featured">
+          <div class="badge-main">✓ Siap Digunakan</div>
+          <h3>PPDB Online</h3>
+          <p>Penerimaan peserta didik baru online, verifikasi berkas, dan seleksi calon siswa.</p>
+          <a id="linkPpdb" href="https://ppdb.edumarket.id" class="btn btn-primary btn-full">
+            Buka PPDB →
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO & FORM DAFTAR / LOGIN LANGSUNG PAKAI -->
   <section id="beranda" class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
-        <span class="pill">Satu Ekosistem • Mulai dari Absensi QR Code</span>
+        <span class="pill">Daftar Sekali • Langsung Login &amp; Pakai Semua Fitur</span>
         <h1>Satu Portal Digital untuk Seluruh Operasional Sekolah Anda</h1>
         <p class="hero-desc">
-          Mulai dari <strong>Absensi Murid Berbasis QR Code</strong> setiap hari sebagai pintu masuk utama hingga pengelolaan <strong>PPDB, CBT, dan e-Nilai</strong> yang menyesuaikan struktur kurikulum tiap jenjang sekolah.
+          Daftarkan sekolah Anda dalam hitungan detik dan langsung gunakan seluruh ekosistem <strong>Absensi Murid QR Code, CBT, e-Nilai, dan PPDB</strong> yang menyesuaikan kurikulum jenjang sekolah Anda.
         </p>
 
-        <div class="hero-actions">
-          <a href="#daftar" class="btn btn-primary">Daftarkan Akun Sekolah</a>
+        <div class="trust-list">
+          <span>✓ Langsung Aktif Tanpa Menunggu</span>
+          <span>✓ Semua Modul Langsung Terbuka</span>
+          <span>✓ Mendukung PAUD, SD/MI, SMP/MTs, SMA/SMK/MA &amp; PT</span>
+        </div>
+
+        <div class="hero-actions" style="margin-top: 22px;">
+          <a href="#modul" class="btn btn-outline">Lihat Daftar Aplikasi</a>
           <a
-            href="https://wa.me/6285298875399?text=Halo%20Pak%20Ajiardin%2C%20saya%20ingin%20konsultasi%20terkait%20platform%20digitalisasi%20sekolah%20(sekolah.edumarket.id)."
+            href="https://wa.me/6285298875399?text=Halo%20Pak%20Ajiardin%2C%20saya%20ingin%20bertanya%20tentang%20portal%20sekolah.edumarket.id."
             target="_blank"
             rel="noopener"
             class="btn btn-outline"
           >
-            Konsultasi WA (0852-9887-5399)
+            Bantuan WA (0852-9887-5399)
           </a>
-        </div>
-
-        <div class="trust-list">
-          <span>✓ Tanpa Sewa Server/VPS Rumit</span>
-          <span>✓ Adaptif per Jenjang Kurikulum</span>
-          <span>✓ Data &amp; Kop Sekolah Terpisah Aman</span>
         </div>
       </div>
 
-      <div class="hero-card">
-        <div class="card-header-tag">Alur Bertahap &amp; Terintegrasi</div>
-        <h3>Mulai dari Fondasi Harian Sekolah</h3>
-        <p>
-          Sekolah tidak perlu mengaktifkan semua fitur sekaligus. Daftar akun sekolah, jalankan <strong>Absensi Murid QR</strong> setiap hari, lalu aktifkan modul lanjutan saat dibutuhkan:
-        </p>
-        <ul class="step-preview">
-          <li><strong>1. Registrasi Sekolah</strong> — Buat identitas &amp; profil jenjang sekolah.</li>
-          <li><strong>2. Absensi Murid QR</strong> — Pintu masuk harian &amp; data induk siswa/guru.</li>
-          <li><strong>3. CBT &amp; e-Nilai</strong> — Ujian semester, rekap nilai, dan pelaporan.</li>
-          <li><strong>4. PPDB Online</strong> — Pendaftaran &amp; seleksi calon siswa baru.</li>
-        </ul>
+      <!-- KARTU AUTH: TAB DAFTAR & LOGIN -->
+      <div id="portal-akses" class="form-card">
+        <div class="auth-tabs">
+          <button type="button" class="tab-btn active" id="tabDaftar">Daftar Sekolah Baru</button>
+          <button type="button" class="tab-btn" id="tabLogin">Masuk Akun Sekolah</button>
+        </div>
+
+        <!-- FORM REGISTRASI -->
+        <form id="formRegister">
+          <p class="form-sub">Buat akun sekolah dan langsung masuk ke seluruh aplikasi.</p>
+
+          <label for="regNpsn">NPSN Sekolah</label>
+          <input type="text" id="regNpsn" placeholder="Contoh: 40404230" required />
+
+          <label for="regNamaSekolah">Nama Sekolah</label>
+          <input type="text" id="regNamaSekolah" placeholder="Contoh: SMKN 1 Wakatobi" required />
+
+          <label for="regJenjang">Jenjang Pendidikan</label>
+          <select id="regJenjang" required>
+            <option value="">-- Pilih Jenjang --</option>
+            <option value="PAUD">PAUD</option>
+            <option value="SD">SD</option>
+            <option value="MI">MI</option>
+            <option value="SMP">SMP</option>
+            <option value="MTs">MTs</option>
+            <option value="SMA">SMA</option>
+            <option value="SMK">SMK</option>
+            <option value="MA">MA</option>
+            <option value="PT">Perguruan Tinggi (PT)</option>
+          </select>
+
+          <label for="regPic">Nama Operator / Kepala Sekolah &amp; No. WA</label>
+          <input type="text" id="regPic" placeholder="Contoh: Ajiardin - 085298875399" required />
+
+          <label for="regEmail">Email Login Sekolah</label>
+          <input type="email" id="regEmail" placeholder="Contoh: admin@smkn1wakatobi.sch.id" required />
+
+          <label for="regPassword">Password (Minimal 6 karakter)</label>
+          <input type="password" id="regPassword" placeholder="Masukkan password" minlength="6" required />
+
+          <div id="regStatus" class="status-msg" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Daftar &amp; Langsung Masuk
+          </button>
+        </form>
+
+        <!-- FORM LOGIN -->
+        <form id="formLogin" class="hidden">
+          <p class="form-sub">Masuk menggunakan email dan password sekolah yang sudah terdaftar.</p>
+
+          <label for="loginEmail">Email Sekolah</label>
+          <input type="email" id="loginEmail" placeholder="admin@sekolah.sch.id" required />
+
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan password" required />
+
+          <div id="loginStatus" class="status-msg" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Masuk ke Portal Aplikasi
+          </button>
+        </form>
       </div>
     </div>
   </section>
@@ -80,47 +184,39 @@
   <section id="modul" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Layanan Modul</span>
-        <h2>Mulai dari Absensi QR, Tumbuh Sesuai Kebutuhan</h2>
+        <span class="eyebrow">Ekosistem Aplikasi</span>
+        <h2>Semua Fitur Langsung Tersedia Setelah Registrasi</h2>
         <p>
-          Setiap modul dirancang agar ringan diakses melalui HP maupun komputer sekolah, dengan penambahan modul dilakukan terukur sesuai kebutuhan dan anggaran sekolah.
+          Mulai dari Absensi Murid QR Code sebagai aktivitas harian hingga CBT, e-Nilai, dan PPDB dalam satu akun sekolah terpadu.
         </p>
       </div>
 
       <div class="grid-4">
-        <article class="card featured">
-          <div class="badge-main">Pintu Masuk Utama</div>
+        <article class="card">
+          <div class="badge-main">Pintu Masuk Harian</div>
           <h3>Absensi Murid QR Code</h3>
-          <p>
-            Pantau kehadiran harian siswa secara cepat dan tertib dengan kartu QR serta rekap harian/bulanan untuk wali kelas, piket, dan kepala sekolah.
-          </p>
+          <p>Cetak kartu QR siswa otomatis, scan kehadiran lewat HP/laptop, dan rekap kehadiran harian/bulanan.</p>
           <div class="module-domain">absensi.edumarket.id</div>
         </article>
 
         <article class="card">
-          <div class="badge-sub">Modul Tambahan</div>
-          <h3>CBT (Ujian Berbasis Komputer)</h3>
-          <p>
-            Pelaksanaan ujian sumatif, try out, dan ulangan dengan bank soal, pengacakan, pengamanan layar penuh, koreksi otomatis, dan rekap nilai.
-          </p>
+          <div class="badge-main">Penilaian Digital</div>
+          <h3>CBT (Ujian Komputer)</h3>
+          <p>Ujian berbasis komputer ringan dengan bank soal, pengacakan soal, koreksi otomatis, dan rekap nilai.</p>
           <div class="module-domain">cbt.edumarket.id</div>
         </article>
 
         <article class="card">
-          <div class="badge-sub">Modul Tambahan</div>
+          <div class="badge-main">Rekap Akademik</div>
           <h3>e-Nilai</h3>
-          <p>
-            Pengelolaan nilai dan rekapitulasi hasil belajar yang disusun selaras dengan struktur mata pelajaran dan kebutuhan pelaporan tiap jenjang.
-          </p>
+          <p>Pengelolaan nilai belajar siswa yang selaras dengan struktur kurikulum dan mata pelajaran tiap jenjang.</p>
           <div class="module-domain">nilai.edumarket.id</div>
         </article>
 
         <article class="card">
-          <div class="badge-sub">Modul Tambahan</div>
+          <div class="badge-main">Penerimaan Siswa</div>
           <h3>PPDB Online</h3>
-          <p>
-            Mempermudah pendaftaran calon peserta didik baru, verifikasi berkas panitia, hingga penyiapan data siswa yang diterima ke sistem sekolah.
-          </p>
+          <p>Pendaftaran calon siswa baru dari rumah, verifikasi panitia, hingga migrasi data siswa diterima.</p>
           <div class="module-domain">ppdb.edumarket.id</div>
         </article>
       </div>
@@ -133,132 +229,22 @@
       <div class="section-head">
         <span class="eyebrow">Dukungan Lintas Jenjang</span>
         <h2>Menyesuaikan Struktur Kurikulum Tiap Jenjang</h2>
-        <p>
-          Perbedaan aturan antar-jenjang dikelola melalui profil jenjang agar pembaruan satu jenjang tidak mengacaukan jenjang lainnya.
-        </p>
       </div>
 
       <div class="grid-3">
         <div class="jenjang-box">
           <h3>PAUD, SD &amp; MI</h3>
-          <p>
-            Struktur dasar untuk kelas awal hingga kelas VI, termasuk penyesuaian mata pelajaran keagamaan dan identitas khusus Madrasah Ibtidaiyah (MI).
-          </p>
+          <p>Struktur kelas awal hingga kelas VI, termasuk penyesuaian mata pelajaran keagamaan Madrasah Ibtidaiyah (MI).</p>
         </div>
-
         <div class="jenjang-box">
           <h3>SMP &amp; MTs</h3>
-          <p>
-            Struktur kelas VII–IX per bidang studi dengan dukungan mata pelajaran khas Madrasah Tsanawiyah (MTs) serta alur ujian dan rekap kehadiran/nilai.
-          </p>
+          <p>Struktur kelas VII–IX per bidang studi dengan dukungan penuh mata pelajaran khas Madrasah Tsanawiyah (MTs).</p>
         </div>
-
         <div class="jenjang-box">
           <h3>SMA, SMK, MA &amp; PT</h3>
-          <p>
-            Profil terpisah antara SMA/MA dan SMK (jurusan/konsentrasi keahlian, kelompok mapel kejuruan, serta penyesuaian kebutuhan Perguruan Tinggi).
-          </p>
+          <p>Profil terpisah antara SMA/MA dan SMK (jurusan/konsentrasi keahlian &amp; PKL) serta Perguruan Tinggi.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ALUR KERJA -->
-  <section id="alur" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Alur Kerja</span>
-        <h2>Tiga Langkah Memulai di Platform disekolah</h2>
-      </div>
-
-      <div class="grid-3">
-        <div class="alur-card">
-          <span class="alur-num">01</span>
-          <h3>Registrasi Akun Sekolah</h3>
-          <p>
-            Operator atau pihak sekolah mendaftarkan identitas sekolah, memilih jenjang pendidikan, dan menyiapkan akun pengelola awal.
-          </p>
-        </div>
-
-        <div class="alur-card">
-          <span class="alur-num">02</span>
-          <h3>Jalankan Absensi Murid QR</h3>
-          <p>
-            Mulai gunakan Absensi Murid QR Code sebagai aktivitas rutin harian sekaligus merapikan data siswa dan rombel sekolah.
-          </p>
-        </div>
-
-        <div class="alur-card">
-          <span class="alur-num">03</span>
-          <h3>Aktifkan Modul Lanjutan</h3>
-          <p>
-            Tambahkan modul CBT, e-Nilai, PPDB, atau pengembangan khusus sesuai kesepakatan dan rencana anggaran sekolah.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKEMA BIAYA & FORM PENDAFTARAN -->
-  <section id="biaya" class="section section-alt">
-    <div class="container split-grid">
-      <div class="info-panel">
-        <span class="eyebrow">Skema Biaya &amp; Penambahan Modul</span>
-        <h2>Terukur &amp; Menyesuaikan Kebutuhan Sekolah</h2>
-        <p>
-          Sekolah memulai dari pendaftaran akun dan modul awal yang dibutuhkan, lalu setiap permintaan penambahan aplikasi atau modul baru dihitung secara transparan sesuai cakupan fitur dan kebutuhan pendampingan.
-        </p>
-        <ul class="check-list">
-          <li>Cocok untuk pengajuan melalui anggaran operasional / BOS / RKAS sekolah</li>
-          <li>Dapat dilengkapi penawaran / rincian biaya resmi sesuai kebutuhan</li>
-          <li>Dukungan teknis langsung dari pengembang sistem sekolah</li>
-        </ul>
-      </div>
-
-      <form id="formPendaftaran" class="form-card">
-        <h3 id="daftar">Formulir Awal Pendaftaran Sekolah</h3>
-        <p class="form-sub">Data sekolah otomatis tersimpan ke database pusat dan diteruskan ke WhatsApp pengembang.</p>
-
-        <label for="npsnSekolah">NPSN Sekolah (Opsional saat uji coba)</label>
-        <input type="text" id="npsnSekolah" placeholder="Contoh: 40404156" maxlength="10" />
-
-        <label for="namaSekolah">Nama Sekolah</label>
-        <input type="text" id="namaSekolah" placeholder="Contoh: SMKN 1 Wakatobi" required />
-
-        <label for="jenjangSekolah">Jenjang Pendidikan</label>
-        <select id="jenjangSekolah" required>
-          <option value="">-- Pilih Jenjang --</option>
-          <option value="PAUD">PAUD</option>
-          <option value="SD">SD</option>
-          <option value="MI">MI</option>
-          <option value="SMP">SMP</option>
-          <option value="MTs">MTs</option>
-          <option value="SMA">SMA</option>
-          <option value="SMK">SMK</option>
-          <option value="MA">MA</option>
-          <option value="PT">Perguruan Tinggi (PT)</option>
-        </select>
-
-        <label for="modulAwal">Modul Awal yang Diminati</label>
-        <select id="modulAwal">
-          <option value="Absensi Murid (QR Code)">Absensi Murid (QR Code) - Pintu Masuk</option>
-          <option value="Absensi Murid (QR Code) + CBT">Absensi Murid (QR Code) + CBT</option>
-          <option value="Absensi + CBT + e-Nilai">Absensi + CBT + e-Nilai</option>
-          <option value="Paket Lengkap (+ PPDB)">Paket Lengkap (+ PPDB)</option>
-        </select>
-
-        <label for="namaPic">Nama Penanggung Jawab / Operator</label>
-        <input type="text" id="namaPic" placeholder="Contoh: Budi Santoso" required />
-
-        <label for="noWaPic">Nomor WhatsApp Aktif</label>
-        <input type="tel" id="noWaPic" placeholder="Contoh: 081234567890" required />
-
-        <div id="statusMsg" class="status-msg" aria-live="polite"></div>
-
-        <button type="submit" class="btn btn-primary btn-full">
-          Daftar &amp; Konfirmasi via WhatsApp
-        </button>
-      </form>
     </div>
   </section>
 
